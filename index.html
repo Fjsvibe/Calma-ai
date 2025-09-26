@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calma Aí - Relaxamento Diário</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex items-center justify-center min-h-screen" style="background-image: url('https://raw.githubusercontent.com/Fjsvibe/Calma-ai/main/900653d3168fcfb4ad383a37f447f470.jpg'); background-size: cover; background-position: center;">
+  <div class="bg-white p-6 rounded-lg shadow-lg max-w-md w-full text-center">
+    <h1 class="text-2xl font-bold text-gray-800 mb-4">Calma Aí</h1>
+    <p class="text-gray-600 mb-6">Respire fundo e relaxe com a gente!</p>
+
+    <!-- Animação de Respiração -->
+    <div id="breathingCircle" class="w-32 h-32 bg-blue-400 rounded-full mx-auto flex items-center justify-center text-white font-semibold transition-all duration-1000">
+      Inspire
+    </div>
+    <button id="startBreathing" class="mt-6 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Iniciar Respiração</button>
+
+    <!-- Player de Áudio -->
+    <audio id="meditationAudio" src="https://raw.githubusercontent.com/Fjsvibe/Calma-ai/main/meditacao.mp3"></audio>
+    <div class="mt-4 flex flex-wrap justify-center gap-2">
+      <button id="playAudio" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">Tocar Meditação</button>
+      <button id="pauseAudio" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">Pausar Meditação</button>
+      <button id="restartAudio" class="bg-yellow-500 text-white px-4 py-2 rounded hover:bg-yellow-600">Reiniciar Meditação</button>
+      <div class="w-full mt-2">
+        <label for="volumeControl" class="text-gray-600">Volume:</label>
+        <input type="range" id="volumeControl" min="0" max="1" step="0.1" value="1" class="w-full">
+      </div>
+    </div>
+
+    <!-- Frase Motivacional -->
+    <p id="motivationalQuote" class="mt-6 text-gray-700 italic">"Tá osso, mas tu é mais forte que o Wi-Fi de 2 barras!"</p>
+  </div>
+
+  <script>
+    const circle = document.getElementById('breathingCircle');
+    const startButton = document.getElementById('startBreathing');
+    const quote = document.getElementById('motivationalQuote');
+    const audio = document.getElementById('meditationAudio');
+    const playButton = document.getElementById('playAudio');
+    const pauseButton = document.getElementById('pauseAudio');
+    const restartButton = document.getElementById('restartAudio');
+    const volumeControl = document.getElementById('volumeControl');
+    
+    const quotes = [
+      "Tá osso, mas tu é mais forte que o Wi-Fi de 2 barras!",
+      "Respira fundo, o boleto não vai te alcançar agora!",
+      "Calma, o café tá quase pronto e tu vai arrasar hoje!",
+      "Nem tudo é 8 ou 80, às vezes é só respirar e seguir."
+    ];
+
+    let isBreathing = false;
+
+    function updateQuote() {
+      const randomIndex = Math.floor(Math.random() * quotes.length);
+      quote.textContent = quotes[randomIndex];
+    }
+
+    function breathingAnimation() {
+      if (!isBreathing) return;
+
+      circle.textContent = 'Inspire';
+      circle.classList.remove('scale-75');
+      circle.classList.add('scale-100');
+      setTimeout(() => {
+        circle.textContent = 'Segure';
+        setTimeout(() => {
+          circle.textContent = 'Expire';
+          circle.classList.remove('scale-100');
+          circle.classList.add('scale-75');
+          setTimeout(() => {
+            updateQuote();
+            breathingAnimation();
+          }, 4000);
+        }, 4000);
+      }, 4000);
+    }
+
+    startButton.addEventListener('click', () => {
+      isBreathing = !isBreathing;
+      startButton.textContent = isBreathing ? 'Parar' : 'Iniciar Respiração';
+      if (isBreathing) breathingAnimation();
+    });
+
+    playButton.addEventListener('click', () => {
+      audio.play();
+    });
+
+    pauseButton.addEventListener('click', () => {
+      audio.pause();
+    });
+
+    restartButton.addEventListener('click', () => {
+      audio.currentTime = 0;
+      audio.play();
+    });
+
+    volumeControl.addEventListener('input', () => {
+      audio.volume = volumeControl.value;
+    });
+
+    // Atualiza frase ao carregar
+    updateQuote();
+  </script>
+</body>
+</html>
