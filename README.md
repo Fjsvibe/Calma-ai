@@ -11,9 +11,9 @@ App web pra relaxamento com respiração guiada, áudio de meditação e frases 
 ## Como Rodar
 1. Acesse: [https://Fjsvibe.github.io/Calma-ai/](https://Fjsvibe.github.io/Calma-ai/)
 2. Ou clone: `git clone https://github.com/Fjsvibe/Calma-ai.git`
-3. Entre na pasta: `cd calma-ai`
-4. Rode: `http-server -p 8080` (instale: `npm i -g http-server`).
-5. Acesse: `http://localhost:8080`
+3. Entre na pasta através do comando: `cd Calma-ai`
+4. Comando para rodar o site: `http-server -p 8080` (instale: `npm i -g http-server`).
+5. Acesse no navegador: `http://localhost:8080`
 
 ## Setup no Termux
 - Clone: `git clone https://github.com/Fjsvibe/Calma-ai.git`
